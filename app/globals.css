@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  /* default (Modern Blue) — overridden per data-theme below */
+  --color-night: #070d1f;
+  --color-night-soft: #0f1631;
+  --color-night-card: #161e3b;
+  --color-night-elev: #1d2548;
+  --color-night-border: #2a3358;
+  --color-night-border-strong: #3d4a78;
+
+  /* text — shared across themes */
+  --color-slate-200: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+
+  /* primary accent — token names kept for backwards compat */
+  --color-cyan: #3b82f6;
+  --color-cyan-bright: #60a5fa;
+  --color-cyan-glow: #93c5fd;
+
+  /* secondary accent */
+  --color-amber: #06b6d4;
+  --color-amber-bright: #22d3ee;
+
+  /* fonts */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
+
+  /* type scale */
+  --text-hero: clamp(2.75rem, 6.5vw, 5.5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.025em;
+
+  --text-section: clamp(2rem, 4vw, 3.5rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.02em;
+
+  --text-card: 1.5rem;
+  --text-card--line-height: 1.25;
+  --text-card--letter-spacing: -0.01em;
+
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.16em;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+
+  /* motion */
+  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--color-amber) 0%,
+    var(--color-amber-bright) 35%,
+    var(--color-cyan-glow) 100%
+  );
+}
+
+/* Modern Blue (default) — explicit, mirrors @theme defaults */
+html[data-theme="blue"] {
+  --color-night: #070d1f;
+  --color-night-soft: #0f1631;
+  --color-night-card: #161e3b;
+  --color-night-elev: #1d2548;
+  --color-night-border: #2a3358;
+  --color-night-border-strong: #3d4a78;
+
+  --color-cyan: #3b82f6;
+  --color-cyan-bright: #60a5fa;
+  --color-cyan-glow: #93c5fd;
+  --color-amber: #06b6d4;
+  --color-amber-bright: #22d3ee;
+}
+
+/* Teal Forest */
+html[data-theme="teal"] {
+  --color-night: #06140f;
+  --color-night-soft: #0c1f17;
+  --color-night-card: #132921;
+  --color-night-elev: #1a342a;
+  --color-night-border: #244a3d;
+  --color-night-border-strong: #386b58;
+
+  --color-cyan: #14b8a6;
+  --color-cyan-bright: #2dd4bf;
+  --color-cyan-glow: #5eead4;
+  --color-amber: #84cc16;
+  --color-amber-bright: #a3e635;
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-night);
+    color: var(--color-slate-200);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+  }
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  line-height: var(--text-eyebrow--line-height);
+  text-transform: uppercase;
+  color: var(--color-slate-400);
+}
+
+@utility text-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@utility text-hero-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--text-hero--letter-spacing);
+  font-weight: 600;
+}
+
+@utility text-section-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-section);
+  line-height: var(--text-section--line-height);
+  letter-spacing: var(--text-section--letter-spacing);
+  font-weight: 600;
+}
+
+@utility text-card-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-card);
+  line-height: var(--text-card--line-height);
+  letter-spacing: var(--text-card--letter-spacing);
+  font-weight: 600;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-cyan) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-cyan) 6%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility glow-cyan {
+  box-shadow: 0 0 40px -8px color-mix(in srgb, var(--color-cyan) 35%, transparent);
+}
+
+@utility theme-transition {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
